@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Днём Рождения, Любимый! | 28</title>
+    <style>
+        :root {
+            --bg-deep: #0a0a1a;
+            --bg-card: #12122a;
+            --text-primary: #f0e6d3;
+            --text-secondary: #c0b8a8;
+            --accent-gold: #d4a843;
+            --accent-red: #c0392b;
+            --accent-green: #a0c040;
+            --font-heading: 'Impact', 'Arial Black', sans-serif;
+            --font-body: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --font-hand: 'Georgia', 'Times New Roman', serif;
+            --shadow: 0 4px 20px rgba(0,0,0,0.5);
+            --border-radius: 16px;
+            --transition: 0.3s ease;
+            --hero-gradient: radial-gradient(ellipse at center, #0d1b3e 0%, #050510 100%);
+        }
+
+        body.theme-neon {
+            --bg-deep: #0d0d0d;
+            --bg-card: #1a1a1a;
+            --text-primary: #e0e0e0;
+            --text-secondary: #b0b0b0;
+            --accent-gold: #ff4444;
+            --accent-red: #ff3333;
+            --accent-green: #a0ff40;
+            --shadow: 0 0 25px rgba(255,68,68,0.6);
+            --hero-gradient: radial-gradient(ellipse at center, #1a0a0a 0%, #050505 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-deep);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            transition: background 0.5s, color 0.5s;
+            line-height: 1.6;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-deep); }
+        ::-webkit-scrollbar-thumb { background: var(--accent-gold); border-radius: 4px; }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .theme-toggle {
+            position: fixed; top: 20px; right: 20px; z-index: 1000;
+            background: var(--bg-card); border: 2px solid var(--accent-gold);
+            color: var(--accent-gold); padding: 10px 18px; border-radius: 30px;
+            cursor: pointer; font-weight: bold; font-size: 0.9rem;
+            transition: var(--transition); backdrop-filter: blur(5px);
+            box-shadow: var(--shadow); font-family: var(--font-heading); letter-spacing: 0.5px;
+        }
+        .theme-toggle:hover { background: var(--accent-gold); color: #000; box-shadow: 0 0 20px var(--accent-gold); }
+        body.theme-neon .theme-toggle { border-color: var(--accent-green); color: var(--accent-green); box-shadow: 0 0 15px var(--accent-green); }
+        body.theme-neon .theme-toggle:hover { background: var(--accent-green); color: #000; box-shadow: 0 0 30px var(--accent-green); }
+
+        .section {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            position: relative; opacity: 0; transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease; padding: 60px 0;
+        }
+        .section.visible { opacity: 1; transform: translateY(0); }
+
+        #hero {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; min-height: 100vh; overflow: hidden;
+            background: var(--hero-gradient);
+        }
+        #hero canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+        .hero-content { position: relative; z-index: 2; animation: fadeInUp 1.5s ease-out; }
+        .hero-content h1 {
+            font-family: var(--font-heading); font-size: clamp(3rem, 10vw, 7rem);
+            background: linear-gradient(135deg, var(--accent-gold), #fff, var(--accent-gold));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text; margin-bottom: 10px; letter-spacing: 2px;
+        }
+        .hero-content .subtitle {
+            font-family: var(--font-hand); font-style: italic; font-size: 1.6rem;
+            color: var(--text-secondary); letter-spacing: 1px;
+        }
+        .scroll-hint { position: absolute; bottom: 30px; z-index: 2; animation: bounce 2s infinite; color: var(--accent-gold); font-size: 2rem; }
+
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(10px); } }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+
+        /* Письмо */
+        #letter { background: linear-gradient(180deg, var(--bg-deep) 0%, #0d0d2b 100%); }
+        .letter-wrapper { display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: center; width: 100%; }
+        .letter-paper {
+            background: #fdf6e3; color: #3a2c1c; padding: 40px; border-radius: var(--border-radius);
+            box-shadow: var(--shadow), 0 0 0 2px var(--accent-gold); max-width: 550px;
+            font-family: var(--font-hand); font-style: italic; line-height: 1.7; transform: rotate(-1deg);
+        }
+        body.theme-neon .letter-paper { background: #1a1a1a; color: #e0e0e0; box-shadow: 0 0 30px var(--accent-red); }
+        .letter-paper h2 { font-family: var(--font-heading); font-style: normal; color: var(--accent-red); margin-bottom: 20px; }
+        .letter-paper .signature { margin-top: 25px; font-weight: bold; text-align: right; font-style: normal; color: var(--accent-red); }
+        .counter-box {
+            background: var(--bg-card); padding: 35px 30px; border-radius: var(--border-radius);
+            text-align: center; box-shadow: var(--shadow); border: 1px solid var(--accent-gold); min-width: 250px;
+        }
+        body.theme-neon .counter-box { border-color: var(--accent-green); box-shadow: 0 0 20px var(--accent-green); }
+        .counter-box h3 { font-family: var(--font-heading); margin-bottom: 15px; color: var(--accent-gold); }
+        .counter-box .time { font-size: 2.2rem; font-weight: bold; color: #fff; font-family: var(--font-heading); }
+        .counter-box .label { font-size: 0.8rem; color: var(--text-secondary); }
+
+        /* Карточки */
+        #reasons { background: linear-gradient(180deg, #0d0d2b 0%, var(--bg-deep) 100%); }
+        .reasons-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; width: 100%; margin-top: 30px; }
+        .card { perspective: 1000px; height: 260px; cursor: pointer; }
+        .card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; }
+        .card.flipped .card-inner { transform: rotateY(180deg); }
+        .card-front, .card-back {
+            position: absolute; width: 100%; height: 100%; backface-visibility: hidden;
+            border-radius: var(--border-radius); padding: 15px; text-align: center; box-shadow: var(--shadow);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+        .card-front { background: var(--bg-card); border: 2px solid var(--accent-gold); font-size: 2.5rem; gap: 8px; }
+        .card-front .number { font-family: var(--font-heading); font-size: 1rem; color: var(--accent-gold); position: absolute; top: 10px; left: 15px; }
+        .card-back {
+            background: #1a1a35; border: 2px solid var(--accent-gold); transform: rotateY(180deg);
+            color: var(--text-primary); font-size: 0.85rem; gap: 6px; overflow-y: auto; line-height: 1.4;
+            -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: var(--accent-gold) transparent;
+        }
+        .card-back::-webkit-scrollbar { width: 4px; }
+        .card-back::-webkit-scrollbar-thumb { background: var(--accent-gold); border-radius: 2px; }
+        body.theme-neon .card-front { border-color: var(--accent-green); box-shadow: 0 0 15px var(--accent-green); }
+        body.theme-neon .card-back { border-color: var(--accent-red); box-shadow: 0 0 20px var(--accent-red); }
+        .card-back strong { color: var(--accent-gold); font-family: var(--font-heading); font-size: 1rem; }
+        .card-back .stat { font-size: 0.7rem; color: var(--accent-green); margin-top: auto; }
+        .section-title { font-family: var(--font-heading); font-size: clamp(2rem, 5vw, 3rem); text-align: center; margin-bottom: 20px; color: var(--accent-gold); }
+
+        /* Предсказания */
+        #predictions { background: linear-gradient(180deg, var(--bg-deep) 0%, #0d0d2b 100%); }
+        .prediction-box {
+            background: var(--bg-card); border-radius: var(--border-radius); padding: 30px; margin-top: 25px;
+            text-align: center; box-shadow: var(--shadow); border-left: 4px solid var(--accent-gold);
+            min-height: 120px; display: flex; align-items: center; justify-content: center;
+        }
+        .prediction-text { font-family: var(--font-hand); font-style: italic; font-size: 1.1rem; }
+
+        .btn {
+            background: var(--accent-gold); color: #0a0a1a; border: none; padding: 15px 35px;
+            font-size: 1.1rem; border-radius: 50px; cursor: pointer; font-weight: bold;
+            font-family: var(--font-heading); letter-spacing: 1px; transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(212,168,67,0.4); margin: 20px 0; display: inline-block;
+        }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(212,168,67,0.7); animation: pulse 1s infinite; }
+        body.theme-neon .btn { background: var(--accent-green); color: #000; box-shadow: 0 4px 20px rgba(160,192,64,0.6); }
+        body.theme-neon .btn:hover { box-shadow: 0 8px 35px rgba(160,255,64,0.9); }
+
+        /* Финал */
+        #finale { background: linear-gradient(180deg, #0d0d2b 0%, var(--bg-deep) 100%); text-align: center; }
+        #fireworksCanvas {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 999; display: none;
+        }
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); z-index: 1001; display: none;
+            align-items: center; justify-content: center;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal-content {
+            background: var(--bg-card); padding: 40px; border-radius: var(--border-radius);
+            max-width: 500px; text-align: center; border: 2px solid var(--accent-gold);
+            animation: fadeInUp 0.5s ease; position: relative;
+        }
+        .modal-close {
+            position: absolute; top: 10px; right: 15px; font-size: 1.8rem;
+            cursor: pointer; color: var(--accent-gold); background: none; border: none;
+        }
+        body.theme-neon .modal-content { border-color: var(--accent-red); box-shadow: 0 0 40px var(--accent-red); }
+
+        /* Пасхалка S M I T H */
+        .smith-easter-egg {
+            position: fixed;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: var(--font-heading);
+            color: rgba(255,255,255,0.12);
+            font-size: 1.2rem;
+            cursor: pointer;
+            user-select: none;
+            transition: color 0.3s;
+            z-index: 10;
+            letter-spacing: 3px;
+            text-shadow: 0 0 5px rgba(255,0,0,0.2);
+        }
+        .smith-easter-egg:hover {
+            color: var(--accent-red);
+            text-shadow: 0 0 15px var(--accent-red);
+        }
+
+        #smithCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .reasons-grid { grid-template-columns: repeat(2, 1fr); }
+            .card { height: 280px; }
+            .section { padding: 40px 15px; }
+            .smith-easter-egg { font-size: 1rem; bottom: 8px; }
+        }
+        @media (max-width: 480px) {
+            .reasons-grid { grid-template-columns: 1fr; gap: 20px; }
+            .card { height: 320px; max-width: 100%; }
+            .card-back {
+                font-size: 0.75rem;  /* уменьшено для лучшей вместимости */
+                padding: 15px 12px;
+            }
+            .card-back strong { font-size: 0.85rem; }
+            .hero-content h1 { font-size: 2.8rem; }
+            .letter-paper { padding: 25px; }
+            .counter-box .time { font-size: 1.6rem; }
+            .smith-easter-egg { font-size: 0.9rem; letter-spacing: 2px; }
+        }
+    </style>
+</head>
+<body>
+    <button class="theme-toggle" id="themeToggle">🌓 День / Ночь</button>
+
+    <!-- Hero -->
+    <section class="section" id="hero">
+        <canvas id="heroCanvas"></canvas>
+        <div class="hero-content">
+            <h1>Любимому, 28!</h1>
+            <p class="subtitle">Твоя личная вселенная</p>
+        </div>
+        <div class="scroll-hint">↓</div>
+    </section>
+
+    <!-- Письмо -->
+    <section class="section" id="letter">
+        <div class="container letter-wrapper">
+            <div class="letter-paper">
+                <h2>✉️ Моему любимому мальчику</h2>
+                <p>Мой любимый мальчик,</p>
+                <p>Сегодня тебе 28 – и мне хочется, чтобы ты знал: каждый твой новый год для меня как подарок. Потому что это значит ещё один год, когда ты был рядом, смешил меня до слёз, поддерживал, когда я сомневалась в себе, и превращал самые обычные дни в маленькие приключения.</p>
+                <p>Ты – человек, с которым даже молчать уютно, а мечтать – бесконечно интересно. Спасибо тебе за твою доброту, заботу и за то, как ты смотришь на мир. Ты делаешь его светлее – и мою жизнь тоже.</p>
+                <p>В 28 лет ты уже такой взрослый, но при этом не разучился радоваться мелочам, дурачиться и верить в лучшее. Это то, что я в тебе безумно люблю.</p>
+                <p>Я хочу пожелать тебе, чтобы этот год принёс тебе вдохновение, веру в себя и много-много счастливых моментов. Чтобы мечты, даже самые смелые, становились планами, а планы – реальностью. И чтобы рядом всегда были люди, которые ценят и любят тебя. А я обещаю быть первой в этом списке. Всегда.</p>
+                <p>С днём рождения, моя вселенная.</p>
+                <p class="signature">Твоя Викуся ❤️</p>
+            </div>
+            <div class="counter-box">
+                <h3>⏳ Мы вместе</h3>
+                <div class="time" id="counterDays">0</div>
+                <div class="label">дней</div>
+                <div class="time" style="font-size:1.4rem;" id="counterHours">0</div>
+                <div class="label">часов</div>
+                <div class="time" style="font-size:1.2rem;" id="counterMins">0</div>
+                <div class="label">минут</div>
+                <p style="margin-top:10px;font-size:0.8rem;">с 18.07.2024</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10 причин -->
+    <section class="section" id="reasons">
+        <div class="container">
+            <h2 class="section-title">🌟 10 причин, почему ты невероятный</h2>
+            <div class="reasons-grid" id="reasonsGrid"></div>
+        </div>
+    </section>
+
+    <!-- Предсказания -->
+    <section class="section" id="predictions">
+        <div class="container" style="text-align:center;">
+            <h2 class="section-title">✨ Что говорят звёзды</h2>
+            <button class="btn" id="predictBtn">🔮 Узнать, что ждёт тебя в 28</button>
+            <div class="prediction-box" id="predictionBox">
+                <span class="prediction-text" id="predictionText">Нажми на кнопку, чтобы звёзды рассказали о твоём годе...</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Финал -->
+    <section class="section" id="finale">
+        <div class="container">
+            <h2 class="section-title">🎂 Загадай желание</h2>
+            <button class="btn" id="wishBtn" style="font-size:1.4rem; padding:20px 50px;">✨ Загадать желание на год</button>
+        </div>
+    </section>
+
+    <!-- Пасхалка Mr & Mrs Smith -->
+    <div class="smith-easter-egg" id="smithTrigger">S M I T H</div>
+    <canvas id="smithCanvas"></canvas>
+
+    <canvas id="fireworksCanvas"></canvas>
+    <div class="modal-overlay" id="wishModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal">&times;</button>
+            <p style="font-family:var(--font-hand);font-style:italic;font-size:1.1rem;line-height:1.7;">
+                Мой любимый, мне хочется, чтобы ты знал: для меня ты – целый мир, упакованный в одного человека. Твои 28 – это только начало нашей большой и красивой истории. Я бесконечно рада быть рядом, делить с тобой каждый день и видеть, как ты растёшь, мечтаешь и становишься ещё прекраснее.<br><br>
+                Ты – моё лучшее решение и мой самый любимый человек. С днём рождения, моя вселенная. 💫
+            </p>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // Тема
+            const themeToggle = document.getElementById('themeToggle');
+            if (localStorage.getItem('theme') === 'neon') document.body.classList.add('theme-neon');
+            themeToggle.addEventListener('click', () => {
+                document.body.classList.toggle('theme-neon');
+                localStorage.setItem('theme', document.body.classList.contains('theme-neon') ? 'neon' : 'default');
+            });
+
+            // Hero canvas (звёзды + Audi с 4 кольцами в ряд)
+            const heroCanvas = document.getElementById('heroCanvas');
+            const heroCtx = heroCanvas.getContext('2d');
+            let stars = [], audiLogos = [];
+            function resizeHeroCanvas() {
+                heroCanvas.width = window.innerWidth;
+                heroCanvas.height = window.innerHeight;
+            }
+            function createStars(count) {
+                stars = [];
+                for (let i = 0; i < count; i++) stars.push({
+                    x: Math.random() * heroCanvas.width, y: Math.random() * heroCanvas.height,
+                    r: Math.random() * 2 + 0.5, alpha: Math.random(), speed: Math.random() * 0.02 + 0.005
+                });
+            }
+            function createAudiLogos(count) {
+                audiLogos = [];
+                for (let i = 0; i < count; i++) audiLogos.push({
+                    x: Math.random() * heroCanvas.width, y: Math.random() * heroCanvas.height,
+                    size: Math.random() * 30 + 15,
+                    speedX: (Math.random() - 0.5) * 0.3, speedY: (Math.random() - 0.5) * 0.3,
+                    alpha: Math.random() * 0.15 + 0.05
+                });
+            }
+            function drawAudi(ctx, x, y, size, alpha) {
+                ctx.save();
+                ctx.globalAlpha = alpha;
+                ctx.strokeStyle = '#d4a843';
+                ctx.lineWidth = 1.5;
+                const r = size * 0.35;
+                const centers = [
+                    {x: x - 2.25 * r, y: y},
+                    {x: x - 0.75 * r, y: y},
+                    {x: x + 0.75 * r, y: y},
+                    {x: x + 2.25 * r, y: y}
+                ];
+                centers.forEach(c => {
+                    ctx.beginPath();
+                    ctx.arc(c.x, c.y, r, 0, Math.PI * 2);
+                    ctx.stroke();
+                });
+                ctx.restore();
+            }
+            function animateHero() {
+                heroCtx.clearRect(0, 0, heroCanvas.width, heroCanvas.height);
+                stars.forEach(s => {
+                    s.alpha += s.speed;
+                    if (s.alpha > 1 || s.alpha < 0.2) s.speed *= -1;
+                    heroCtx.fillStyle = `rgba(255,255,255,${s.alpha})`;
+                    heroCtx.beginPath();
+                    heroCtx.arc(s.x, s.y, s.r, 0, Math.PI*2);
+                    heroCtx.fill();
+                });
+                audiLogos.forEach(a => {
+                    a.x += a.speedX;
+                    a.y += a.speedY;
+                    if (a.x < -50) a.x = heroCanvas.width + 50;
+                    if (a.x > heroCanvas.width + 50) a.x = -50;
+                    if (a.y < -50) a.y = heroCanvas.height + 50;
+                    if (a.y > heroCanvas.height + 50) a.y = -50;
+                    drawAudi(heroCtx, a.x, a.y, a.size, a.alpha);
+                });
+                requestAnimationFrame(animateHero);
+            }
+            window.addEventListener('resize', () => {
+                resizeHeroCanvas();
+                createStars(200);
+                createAudiLogos(12);
+            });
+            resizeHeroCanvas();
+            createStars(200);
+            createAudiLogos(12);
+            animateHero();
+
+            // Счётчик дней
+            const startDate = new Date('2024-07-18T00:00:00');
+            function updateCounter() {
+                const diff = Date.now() - startDate;
+                document.getElementById('counterDays').textContent = Math.floor(diff / 86400000);
+                document.getElementById('counterHours').textContent = Math.floor((diff % 86400000) / 3600000);
+                document.getElementById('counterMins').textContent = Math.floor((diff % 3600000) / 60000);
+            }
+            updateCounter();
+            setInterval(updateCounter, 60000);
+
+            // 10 причин (переписано от второго лица)
+            const reasons = [
+                {emoji:'🎧', title:'Слышащий сердцем', text:'Ты не просто киваешь, пока я рассказываю, как прошёл день, — ты слышишь интонации, паузы и невысказанные «мне грустно». Без инструкций понимаешь, когда нужно молча обнять, а когда — включить нашу песню и танцевать на кухне.', stat:'Уровень: ██████████ 100% | Редкость: Легендарный'},
+                {emoji:'☕', title:'Мастер обыкновенного волшебства', text:'Ты превращаешь рутину в приключение. Поход в супермаркет с тобой — это квест за идеальными помидорами. Твоя суперсила — наполнять уютом и смехом даже самые серые дни.', stat:'Уровень: █████████░ 98% | Редкость: Эпический'},
+                {emoji:'🛡️', title:'Моё безопасное место', text:'С тобой не нужно носить доспехи. Ты любишь меня уставшей, нелепой, с растёкшейся тушью — именно в эти моменты я чувствую себя по-настоящему важной.', stat:'Уровень: ██████████ 100% | Редкость: Мифический'},
+                {emoji:'🚀', title:'Верящий громче меня', text:'Когда мне кажется, что ничего не выйдет, ты спокойно напоминаешь, сколько раз уже получалось. Празднуешь мои маленькие победы, как Олимпиаду, и тихо подставляешь плечо, когда силы на исходе.', stat:'Уровень: █████████ 100% | Редкость: Легендарный'},
+                {emoji:'🚗', title:'Audi-энтузиаст', text:'Ты знаешь разницу между A4 и A6 с закрытыми глазами и можешь часами рассказывать про quattro. Я готова слушать вечно, потому что вижу, как горят твои глаза.', stat:'Уровень: ██████████ 100% | Редкость: Коллекционный'},
+                {emoji:'☕', title:'Кофейный алхимик', text:'Твой утренний ритуал заваривания кофе — это медитация, а результат всегда божественен. Бариста высшего пилотажа с сертификатом от моего сердца.', stat:'Уровень: █████████░ 97% | Редкость: Эпический'},
+                {emoji:'🎬', title:'Мистер Смит', text:'Ты как из нашего любимого фильма: немного опасный, безумно стильный и готовый на всё ради своей миссис Смит. Только у нас меньше перестрелок и больше объятий.', stat:'Уровень: █████████░ 95% | Редкость: Эпический'},
+                {emoji:'💤', title:'Профессиональный обниматель', text:'Твои объятия — это портал в зону комфорта. Мгновенно снимаешь стресс, тревогу и любые сомнения одним прикосновением.', stat:'Уровень: ██████████ 100% | Редкость: Легендарный'},
+                {emoji:'🌌', title:'Мечтатель с открытыми глазами', text:'Ты смотришь на звёзды и видишь там наше будущее. Твои мечты заразительны — я верю и иду за тобой.', stat:'Уровень: █████████░ 96% | Редкость: Легендарный'},
+                {emoji:'❤️', title:'Моё сердце', text:'Причина номер один, почему я просыпаюсь с улыбкой. Ты — моё главное сокровище, моя вселенная, мой Любимый.', stat:'Уровень: ██████████ 100% | Редкость: Уникальный'}
+            ];
+            const grid = document.getElementById('reasonsGrid');
+            reasons.forEach((r, i) => {
+                const card = document.createElement('div'); card.className = 'card';
+                card.innerHTML = `<div class="card-inner">
+                    <div class="card-front"><span class="number">#${i+1}</span><span style="font-size:2.5rem;">${r.emoji}</span><span style="font-size:0.8rem;color:var(--text-secondary);">Нажми, чтобы открыть</span></div>
+                    <div class="card-back"><strong>${r.title}</strong><span>${r.text}</span><span class="stat">${r.stat}</span></div>
+                </div>`;
+                card.addEventListener('click', () => {
+                    const flipped = document.querySelector('.card.flipped');
+                    if (flipped && flipped !== card) flipped.classList.remove('flipped');
+                    card.classList.toggle('flipped');
+                });
+                grid.appendChild(card);
+            });
+
+            // Предсказания
+            const predictions = [
+                'Меркурий шепчет о возрасте: «28 — это идеальный баланс: ты уже достаточно взрослый, чтобы выбирать хороший кофе, и всё ещё достаточно молодой, чтобы пить его в три ночи, потому что мы засмотрелись на смешные видео». Звёзды предсказывают год, полный спонтанных ночных разговоров и чашек, забытых на подоконнике.',
+                'Венера улыбается твоему сердцу: в твоей натальной карте обнаружена редкая аномалия — «бесконечный запас нежности, замаскированный под серьёзного мужчину». В этом году случится как минимум 28 моментов, когда ты растаешь от моей благодарности или просто так, без повода, и это официально одобрено планетами.',
+                'Марс заряжает на подвиги: боевая планета заявляет — тебя ждёт повышение в должности «Главный Защитник от Пауков и Грустных Мыслей». Теперь с удвоенной силой! А также откроется скрытый навык — «утешать одним только взглядом». Уровень героя: почти легендарный.',
+                'Юпитер дарит подарки: самая щедрая планета намекает — год будет богат на наши с тобой маленькие традиции. Кто-то свыше распорядился, чтобы мы наконец испекли тот самый пирог, который обсуждаем уже вечность, или устроили спонтанную поездку в место, где никогда не были. Билеты в счастье уже забронированы.',
+                'Полнолуние в знаке «Только ты»: все лунные фазы сошлись в одной точке — в этом году ты будешь светить ещё ярче. И даже когда облака сомнений попытаются закрыть небо, помни — есть человек, который видит в тебе целую галактику. И эта галактика с каждым днём становится всё прекрасней. (Спойлер: этот человек — я.)'
+            ];
+            document.getElementById('predictBtn').addEventListener('click', () => {
+                const text = predictions[Math.floor(Math.random() * predictions.length)];
+                const el = document.getElementById('predictionText');
+                el.style.animation = 'none'; el.offsetHeight; el.style.animation = 'fadeInUp 0.6s ease';
+                el.textContent = text;
+            });
+
+            // Фейерверк и финал
+            const wishBtn = document.getElementById('wishBtn');
+            const fireworksCanvas = document.getElementById('fireworksCanvas');
+            const fwCtx = fireworksCanvas.getContext('2d');
+            const wishModal = document.getElementById('wishModal');
+            let particles = [], animationId;
+            fireworksCanvas.width = window.innerWidth; fireworksCanvas.height = window.innerHeight;
+
+            class Particle {
+                constructor(x, y) {
+                    this.x = x; this.y = y;
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = Math.random() * 6 + 2;
+                    this.vx = Math.cos(angle) * speed; this.vy = Math.sin(angle) * speed;
+                    this.alpha = 1; this.decay = Math.random() * 0.02 + 0.01;
+                    this.color = `hsl(${Math.random() * 60 + 30}, 90%, ${Math.random() * 30 + 50}%)`;
+                    this.size = Math.random() * 3 + 1;
+                }
+                update() { this.x += this.vx; this.y += this.vy; this.vy += 0.05; this.alpha -= this.decay; }
+                draw(ctx) { ctx.save(); ctx.globalAlpha = this.alpha; ctx.fillStyle = this.color; ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI*2); ctx.fill(); ctx.restore(); }
+            }
+            function launchFireworks() {
+                const cx = Math.random() * fireworksCanvas.width;
+                const cy = Math.random() * fireworksCanvas.height * 0.7;
+                for (let i = 0; i < 80; i++) particles.push(new Particle(cx, cy));
+            }
+            function animateFireworks() {
+                fwCtx.clearRect(0, 0, fireworksCanvas.width, fireworksCanvas.height);
+                particles = particles.filter(p => p.alpha > 0);
+                particles.forEach(p => { p.update(); p.draw(fwCtx); });
+                if (particles.length) animationId = requestAnimationFrame(animateFireworks);
+            }
+            wishBtn.addEventListener('click', () => {
+                fireworksCanvas.style.display = 'block'; wishBtn.disabled = true;
+                wishBtn.textContent = '✨ Желание загадано! ✨';
+                particles = [];
+                for (let i = 0; i < 8; i++) setTimeout(launchFireworks, i * 200);
+                animateFireworks();
+                setTimeout(() => wishModal.classList.add('active'), 1500);
+            });
+            document.getElementById('closeModal').addEventListener('click', () => {
+                wishModal.classList.remove('active');
+                setTimeout(() => { fireworksCanvas.style.display = 'none'; cancelAnimationFrame(animationId); particles = []; }, 300);
+            });
+            wishModal.addEventListener('click', (e) => { if (e.target === wishModal) wishModal.classList.remove('active'); });
+            window.addEventListener('resize', () => { fireworksCanvas.width = window.innerWidth; fireworksCanvas.height = window.innerHeight; });
+
+            // Пасхалка SMITH
+            const smithCanvas = document.getElementById('smithCanvas');
+            const smithCtx = smithCanvas.getContext('2d');
+            let smithParticles = [];
+            let smithAnimationId = null;
+            let isSmithRunning = false;
+            let redOverlayAlpha = 0;
+            let smithStartTime = 0;
+            const SMITH_DURATION = 2000;
+
+            function drawHeart(ctx, x, y, size, color) {
+                ctx.save();
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                const s = size;
+                ctx.moveTo(x, y + s * 0.3);
+                ctx.bezierCurveTo(x, y, x - s * 0.5, y, x - s * 0.5, y + s * 0.3);
+                ctx.bezierCurveTo(x - s * 0.5, y + s * 0.6, x, y + s * 0.8, x, y + s);
+                ctx.bezierCurveTo(x, y + s * 0.8, x + s * 0.5, y + s * 0.6, x + s * 0.5, y + s * 0.3);
+                ctx.bezierCurveTo(x + s * 0.5, y, x, y, x, y + s * 0.3);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            function createSmithParticles(count) {
+                const particles = [];
+                const cx = smithCanvas.width / 2;
+                const cy = smithCanvas.height / 2;
+                for (let i = 0; i < count; i++) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = Math.random() * 5 + 2;
+                    particles.push({
+                        x: cx, y: cy,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed,
+                        size: Math.random() * 12 + 6,
+                        alpha: 1,
+                        decay: Math.random() * 0.02 + 0.008,
+                        color: `hsl(${Math.random() * 20 + 340}, 90%, 60%)`
+                    });
+                }
+                return particles;
+            }
+
+            function smithLoop(timestamp) {
+                if (!isSmithRunning) return;
+                if (!smithStartTime) smithStartTime = timestamp;
+                const elapsed = timestamp - smithStartTime;
+                const progress = Math.min(elapsed / SMITH_DURATION, 1);
+
+                smithCtx.clearRect(0, 0, smithCanvas.width, smithCanvas.height);
+                if (progress < 0.4) {
+                    redOverlayAlpha = Math.sin(progress * Math.PI * 2.5) * 0.6 + 0.2;
+                    if (redOverlayAlpha < 0) redOverlayAlpha = 0;
+                } else {
+                    redOverlayAlpha = Math.max(0, 0.6 * (1 - (progress - 0.4) / 0.6));
+                }
+                smithCtx.fillStyle = `rgba(200, 0, 0, ${redOverlayAlpha})`;
+                smithCtx.fillRect(0, 0, smithCanvas.width, smithCanvas.height);
+
+                smithParticles = smithParticles.filter(p => p.alpha > 0);
+                smithParticles.forEach(p => {
+                    p.x += p.vx; p.y += p.vy; p.vy += 0.05; p.alpha -= p.decay;
+                    drawHeart(smithCtx, p.x, p.y, p.size, p.color.replace('90%', '80%').replace('60%', '50%'));
+                });
+
+                if (progress < 1 && smithParticles.length > 0) {
+                    smithAnimationId = requestAnimationFrame(smithLoop);
+                } else {
+                    stopSmithAnimation();
+                }
+            }
+
+            function startSmithAnimation() {
+                if (isSmithRunning) return;
+                isSmithRunning = true;
+                smithCanvas.style.display = 'block';
+                smithCanvas.width = window.innerWidth;
+                smithCanvas.height = window.innerHeight;
+                smithParticles = createSmithParticles(80);
+                smithStartTime = 0;
+                redOverlayAlpha = 0;
+                smithAnimationId = requestAnimationFrame(smithLoop);
+            }
+
+            function stopSmithAnimation() {
+                isSmithRunning = false;
+                if (smithAnimationId) cancelAnimationFrame(smithAnimationId);
+                smithCtx.clearRect(0, 0, smithCanvas.width, smithCanvas.height);
+                smithCanvas.style.display = 'none';
+                smithParticles = [];
+                smithStartTime = 0;
+            }
+
+            document.getElementById('smithTrigger').addEventListener('click', startSmithAnimation);
+            window.addEventListener('resize', () => {
+                if (isSmithRunning) {
+                    smithCanvas.width = window.innerWidth;
+                    smithCanvas.height = window.innerHeight;
+                }
+            });
+
+            // Intersection Observer
+            const sections = document.querySelectorAll('.section');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+            }, { threshold: 0.2 });
+            sections.forEach(s => observer.observe(s));
+            document.getElementById('hero').classList.add('visible');
+        })();
+    </script>
+</body>
+</html>
